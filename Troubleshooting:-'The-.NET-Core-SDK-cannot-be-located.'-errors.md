@@ -80,4 +80,7 @@ Another possible workaround is to add the following to `~/.omnisharp/omnisharp.j
         "UseLegacySdkResolver": true
     }
 }
+
+Instead, you also may create a symbolic link to your dotnet install like so:
+`ln -s /snap/dotnet-sdk/current/dotnet /usr/local/bin/dotnet`
 ```
