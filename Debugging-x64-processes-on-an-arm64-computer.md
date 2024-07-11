@@ -13,3 +13,20 @@ On both ARM64 Windows and ARM64 macOS, it is possible to run .NET code in an x64
 6. You should see the path to your project's dll file in `program`. Move that to the first element of the args array.
 Change program to be the path to the x64 dotnet executable (example: /usr/local/share/dotnet/x64/dotnet). If your project is hosted in some sort of other executable, you could also use that.
 7. Add `"targetArchitecture": "x86_64"`
+
+Example launch.json configuration:
+```jsonc
+        {
+            // Use IntelliSense to find out which attributes exist for C# debugging
+            // Use hover for the description of the existing attributes
+            // For further information visit https://github.com/dotnet/vscode-csharp/blob/main/debugger-launchjson.md
+            "name": ".NET Core Launch (console)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "cwd": "${workspaceFolder}",
+            "program": "/usr/local/share/dotnet/x64/dotnet",
+            "args": "${workspaceFolder}/bin/Debug/net8.0/ExampleProject.dll",
+            "targetArchitecture": "x86_64"
+        }
+```
