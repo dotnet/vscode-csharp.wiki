@@ -80,7 +80,8 @@ Another reason for this error is if the dynamic loader fails to load one of thes
 
 First open a terminal and execute these steps:
 ```
-# Step 1: go to the '.debugger' directory of the C# extension. The XXX should be replaced with the actual version number.
+# Step 1: go to the '.debugger' directory of the C# extension. 
+# 'XXX' should be replaced with the actual version number.
 cd ~/.vscode/extensions/ms-dotnettools.csharp-XXX.XXX.XXX-linux-x64/.debugger
 
 # Step 2: export the 'LD_DEBUG' environment variable, which enables tracing
