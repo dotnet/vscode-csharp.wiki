@@ -4,7 +4,7 @@ This page provides instructions for troubleshooting the error "Failed to load th
 
 ## Background
 
-The C# Extension's debugger depends on the .NET Debugging services, which is a pair of two native dynamic libraries which ship as part of the .NET Runtime --[lib]mscordbi.<dll|so|dylib> and [lib]mscordaccore.<dll|so|dylib>. These files must be in the folder of the .NET Runtime that is running in the process being debugged (example: '/usr/share/dotnet/shared/Microsoft.NETCore.App/6.0.424'). This error indicates that one or both of these native libraries couldn't be loaded into the debugger's process.
+The C# Extension's debugger depends on the .NET Debugging services, which is a pair of native dynamic libraries which ship as part of the .NET Runtime --[lib]mscordbi.<dll|so|dylib> and [lib]mscordaccore.<dll|so|dylib>. These files must be in the folder of the .NET Runtime that is running in the process being debugged (example: '/usr/share/dotnet/shared/Microsoft.NETCore.App/6.0.424'). This error indicates that one or both of these native libraries couldn't be loaded into the debugger's process.
 
 There are three reasons that we have seen this happen:
 1. [.NET Debugging Services library file is missing](#error-cause-1-net-debugging-services-library-file-is-missing)
@@ -13,7 +13,7 @@ There are three reasons that we have seen this happen:
 
 ### Error cause 1: .NET Debugging Services library file is missing
 
-This error cause is if either of the .NET Debugging services native dynamic libraries ([lib]mscordbi.<dll|so|dylib> and [lib]mscordaccore.<dll|so|dylib>) don't exist. The most likely reasons for this would be if the target process has its own copy of the .NET Runtime, for example if the project being debugged was published using `dotnet publish ... -p:PublishSingleFile=true`, and that copy doesn't have these libraries.
+This error cause is if either of the .NET Debugging services native dynamic libraries ([lib]mscordbi.<dll|so|dylib> and [lib]mscordaccore.<dll|so|dylib>) don't exist. The most likely reasons for this would be if the target process has its own copy of the .NET Runtime, and that copy doesn't have these libraries. Note that if the target process is using the 'SingleFile' publishing (`dotnet publish ... -p:PublishSingleFile=true`) this will always happen -- debugging single file is not supported.
 
 You can test for this condition by adding the following code to the start of your project and running your project using "Run->Run Without Debugging".
 
@@ -76,14 +76,14 @@ You can test for this condition by adding the following code to the start of you
 
 ### Error cause 2: Missing dependencies
 
-Another reason for this error is if the dynamic loader fails to load one of these native libraries. Exact troubleshooting steps will vary by platform, but here are the Linux troubleshooting steps that can be adapter for whatever platform.
+Another reason for this error is if the dynamic loader fails to load one of these native libraries. Exact troubleshooting steps will vary by platform, but here are the Linux troubleshooting steps as an example. 
 
 First open a terminal and execute these steps:
 ```
 # Step 1: go to the '.debugger' directory of the C# extension. The XXX should be replaced with the actual version number.
 cd ~/.vscode/extensions/ms-dotnettools.csharp-XXX.XXX.XXX-linux-x64/.debugger
 
-# Step 2: export the 'LD_DEBUG' environment variable to the debugger
+# Step 2: export the 'LD_DEBUG' environment variable, which enables tracing
 export LD_DEBUG=all
 
 # Step 3, start the debugger as a server
@@ -94,7 +94,7 @@ Step 4: Go back to VS Code and configure the debugger to connect to vsdbg-ui in 
 * If you aren't using a launch.json file to debug, generate a launch.json file using the '.NET: Generate Assets for Build and Debug' command from the VS Code command palette (View->Command Palette).
 * Open the launch.json file, find the active configuration, and add `"debugServer": 4711`.
 
-Step 5: Start debugging. You should hopefully see debugging still fail with the same error, and now you have a large log file of all the dynamic loader activity. You can then either try and understand the file yourself, or find the relevant section (search for 'mscordbi' for a good starting point) and share that log with the C# Extension debugger team.
+Step 5: Start debugging. You should hopefully see debugging still fail with the same error, and now you have a large log file (~/vsdbg-ui.log in this example) of all the dynamic loader activity. You can then either try and understand the file yourself, or find the relevant section (search for 'mscordbi' for a good starting point) and share that log with the C# Extension debugger team.
 
 
 ### Error cause 3: Mismatched processor architecture (macOS only)
