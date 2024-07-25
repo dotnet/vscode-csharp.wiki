@@ -7,9 +7,9 @@ This page provides instructions for troubleshooting the error "Failed to load th
 The C# Extension's debugger depends on the .NET Debugging services, which is a pair of two native dynamic libraries which ship as part of the .NET Runtime --[lib]mscordbi.<dll|so|dylib> and [lib]mscordaccore.<dll|so|dylib>. These files must be in the folder of the .NET Runtime that is running in the process being debugged (example: '/usr/share/dotnet/shared/Microsoft.NETCore.App/6.0.424'). This error indicates that one or both of these native libraries couldn't be loaded into the debugger's process.
 
 There are three reasons that we have seen this happen:
-1. .NET Debugging Services library file is missing
+1. [.NET Debugging Services library file is missing](#error-cause-1-net-debugging-services-library-file-is-missing)
 2. Missing dependencies or other load failures
-3. Mismatched processor architecture
+3. Mismatched processor architecture (macOS only)
 
 ### Error cause 1: .NET Debugging Services library file is missing
 
@@ -97,5 +97,6 @@ Step 4: Go back to VS Code and configure the debugger to connect to vsdbg-ui in 
 Step 5: Start debugging. You should hopefully see debugging still fail with the same error, and now you have a large log file of all the dynamic loader activity. You can then either try and understand the file yourself, or find the relevant section (search for 'mscordbi' for a good starting point) and share that log with the C# Extension debugger team.
 
 
-### Error cause 3: Mismatched processor architecture
+### Error cause 3: Mismatched processor architecture (macOS only)
 
+On Windows and macOS
