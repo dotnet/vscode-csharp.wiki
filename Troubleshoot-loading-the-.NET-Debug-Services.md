@@ -8,8 +8,8 @@ The C# Extension's debugger depends on the .NET Debugging services, which is a p
 
 There are three reasons that we have seen this happen:
 1. [.NET Debugging Services library file is missing](#error-cause-1-net-debugging-services-library-file-is-missing)
-2. Missing dependencies or other load failures
-3. Mismatched processor architecture (macOS only)
+2. [Missing dependencies or other load failures](#error-cause-2-missing-dependencies)
+3. [Mismatched processor architecture (macOS only)](#error-cause-3-mismatched-processor-architecture-macos-only)
 
 ### Error cause 1: .NET Debugging Services library file is missing
 
@@ -99,4 +99,5 @@ Step 5: Start debugging. You should hopefully see debugging still fail with the 
 
 ### Error cause 3: Mismatched processor architecture (macOS only)
 
-On Windows and macOS
+On ARM64 macOS, this error can be caused if the processor architecture of the debugger is different from the processor architecture of the target process. See [Debugging x64 processes on an arm64 computer
+](Debugging-x64-processes-on-an-arm64-computer) for more information.
