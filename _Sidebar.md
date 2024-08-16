@@ -26,7 +26,7 @@
 * [Change Log](https://github.com/OmniSharp/omnisharp-vscode/blob/master/CHANGELOG.md)
 * [[Branches and Releases]]
 * [[Installing Beta Releases]]
-* [Installing without internet connectivity]
+* [[Installing without internet connectivity]]
 * [Linux Support](https://github.com/OmniSharp/omnisharp-vscode/wiki/C%23-Extension-support-for-new-Linux-Distros-with-.NET-Core)
 * [Run/Debug Unit Tests](https://github.com/OmniSharp/omnisharp-vscode/wiki/How-to-run-and-debug-unit-tests)
 * [Troubleshooting: 'The .NET Core SDK cannot be located.' errors](https://github.com/OmniSharp/omnisharp-vscode/wiki/Troubleshooting:-'The-.NET-Core-SDK-cannot-be-located.'-errors)
