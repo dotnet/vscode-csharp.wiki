@@ -1,14 +1,12 @@
-# Debugging into .NET Core (version 2.1 or newer)
+This page provides instructions on debugging into the .NET Runtime, or really, any other Microsoft-provided .NET Libraries that your application is using.
 
-Starting with .NET Core 2.1, it is possible to easily debug into the .NET Framework itself.  
+## C# Debugger settings in VS Code
 
-### Preparation steps:
-1. Make sure you have at least version 2.1 of .NET Core installed on your machine.   Typing 'dotnet --version' will do this.   The lastest version of .NET Core can be downloaded from  https://www.microsoft.com/net/download.  
-2. Set TargetFramework to `netcoreapp2.1' (or newer) in your .csproj.
-3. Open up your launch.json file. If you aren't familiar with launch.json or debugging .NET Core in VS Code see [here](https://github.com/OmniSharp/omnisharp-vscode/blob/master/debugger.md).
+In VS Code, C# debugger options can be configured as a VS Code setting (File->Preferences->Setting) or, if you have a launch.json file, as properties of your active launch configuration in your launch.json file. This page will explain how to set these settings through launch.json, but they are also configurable as a setting. For more information see the [official documentation for debugger settings](https://code.visualstudio.com/docs/csharp/debugger-settings).
 
-### Turning on .NET Framework stepping
-Open your launch.json file, and add the following entries to the end of your current configuration. 
+If you are not currently debugging using a launch.json file, but would like to in order to follow along with this tutorial, you can generate a launch.json by running ".NET: Generate Assets for build and debug" from the VS Code command pallet.
+
+### Enable Debugging into the .NET Runtime
 
 **Note:** if you already have an `env` property in your launch.json, move the `COMPlus_*` environment variables to that block rather than creating a second `env` property.
 
@@ -19,7 +17,6 @@ Open your launch.json file, and add the following entries to the end of your cur
     },
     "suppressJITOptimizations": true,
     "env": {
-        "COMPlus_ZapDisable": "1",
         "COMPlus_ReadyToRun": "0"
     }
 ```
@@ -43,9 +40,9 @@ This adds the Microsoft Symbol Server (https://msdl.microsoft.com/download/symbo
 
 This option disables optimizations when .NET Framework assemblies load. See [here](https://aka.ms/VSCode-CS-LaunchJson#suppress-jit-optimizations) for a full explanation.
 
-> `"COMPlus_ZapDisable": "1"` and `"COMPlus_ReadyToRun": "0"`
+> `"COMPlus_ReadyToRun": "0"`
 
-These environment variables tells the .NET Runtime that it should ignore the ahead-of-time compiled native code that is in many .NET Framework assemblies, and it should instead compile these assemblies to native code just-in-time. The `ZapDisable` version is for the older technology that CLR has for ahead-of-time compilation, and `ReadyToRun` is the newer version. If you are targeting .NET Core 3.0 or newer, there are no 'zaps' anymore, so only the later option matters. Together these are important because `"suppressJITOptimizations": true` doesn't affect assemblies that have already been compiled to native code. So the two options work together to make it so that the .NET Framework runs without optimizations.
+This environment variables tells the .NET Runtime that it should ignore the ahead-of-time compiled native code that is in many .NET Framework assemblies, and it should instead compile these assemblies to native code just-in-time. This is important because `"suppressJITOptimizations": true` doesn't affect assemblies that have already been compiled to native code. So the two options work together to make it so that the .NET Framework runs without optimizations.
 
 ## Debugging into other open-source nuget packages
 
