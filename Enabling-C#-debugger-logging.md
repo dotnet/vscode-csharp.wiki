@@ -39,7 +39,7 @@ To do this:
 2. Change to the directory of the debugger. (NOTE: if you are using VS Code Insiders, change `.vscode` to `.vscode-insiders`)
     * **Linux**: `cd ~/.vscode/extensions/ms-dotnettools.csharp-<insert-version-here>-<insert-platform-here>/.debugger`
     * **macOS**: `cd ~/.vscode/extensions/ms-dotnettools.csharp-<insert-version-here>-<insert-platform-here>/.debugger/<x86_64|arm64>`
-    * **Windows**: `cd /d C:\Users\<your-username>\.vscode\extensions\ms-dotnettools.csharp-<insert-version-here>-win32-x64\.debugger\<x86_64|arm64>`
+    * **Windows**: `cd /d C:\Users\<your-username>\.vscode\extensions\ms-dotnettools.csharp-<insert-version-here>-<insert-platform-here>\.debugger\<x86_64|arm64>`
 3. Run vsdbg-ui: `./vsdbg-ui --server --consoleLogging`
 4. Go back to VS Code and open your `.vscode\launch.json` file.
 5. Go to the section for of launch.json for your current launch configuration and add: `"debugServer": 4711`
