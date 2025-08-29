@@ -5,7 +5,6 @@
 * [[Branches and Releases]]
 * [[Installing Beta Releases]]
 * [[Installing without internet connectivity]]
-* [Linux Support](https://github.com/dotnet/vscode-csharp/wiki/C%23-Extension-support-for-new-Linux-Distros-with-.NET-Core)
 
 **Configuration**
 
