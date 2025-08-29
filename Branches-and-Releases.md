@@ -1,1 +1,1 @@
-See our [Contributing documentation](https://github.com/dotnet/vscode-csharp/blob/main/CONTRIBUTING.md#snapping-for-releases) for more information on how we use branchies for our releases.
+See our [Contributing documentation](https://github.com/dotnet/vscode-csharp/blob/main/CONTRIBUTING.md#snapping-for-releases) for more information on how we use branches for our releases.
