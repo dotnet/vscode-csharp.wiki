@@ -3,7 +3,7 @@
 * [Change Log](https://github.com/dotnet/vscode-csharp/blob/master/CHANGELOG.md)
 * [Main repo documentation](https://github.com/dotnet/vscode-csharp/tree/main/docs).
 * [[Branches and Releases]]
-* [Installing Pre-Releases](https://github.com/dotnet/vscode-csharp/wiki/Installing-Pre-Releases)
+* [Installing Pre-Releases](https://github.com/dotnet/vscode-csharp/wiki/Installing-Pre%E2%80%90Releases)
 * [[Installing without internet connectivity]]
 
 **Configuration**
