@@ -1,1 +1,1 @@
-Welcome to the omnisharp-vscode wiki! There isn't much content here yet, but see the [project readme](https://github.com/OmniSharp/omnisharp-vscode/blob/master/README.md) to get started.
+# The wiki documentation has moved into the vscode-csharp repo - [Go to the Docs](https://github.com/dotnet/vscode-csharp/tree/main/docs).
