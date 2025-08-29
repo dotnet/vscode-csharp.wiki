@@ -1,4 +1,4 @@
-A new release of the C# extension is generally shipped every month or so. Between releases we publish regular prerelease builds. You can switch to the prerelease build from within VS Code.
+A new release of the C# extension is generally shipped every month or so. Between releases we publish regular pre-release builds. You can switch to the pre-release build from within VS Code.
 1. Open the extension pane
 2. Click on the C# extension
 3. Click "Switch to Pre-Release Version"  
